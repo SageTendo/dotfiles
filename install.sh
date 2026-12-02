@@ -105,6 +105,12 @@ install_gnome() {
     if [[ "${XDG_CURRENT_DESKTOP:-}" != *GNOME* ]] || ! have dconf; then
         echo "Not a GNOME session, skipping GNOME setup"; return
     fi
+    # dconf READS follow $HOME but WRITES go to the logged-in user's real database, so with
+    # an overridden HOME a read-modify-write (e.g. enabled-extensions) would clobber real data.
+    if [[ "$HOME" != "$(getent passwd "$(id -un)" | cut -d: -f6)" ]]; then
+        echo "⚠ HOME is overridden ($HOME); skipping GNOME step to protect the real dconf database"
+        return
+    fi
 
     # Snapshot ALL current GNOME settings before changing any. Stays local (may contain
     # device IDs etc.), readable only by you. Exact restore:

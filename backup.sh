@@ -86,7 +86,7 @@ backup_gnome_extensions() {
     # Enabled (dconf) ∩ installed on disk. Unlike `gnome-extensions list --enabled`, this also
     # catches extensions installed this session that the shell only loads after re-login.
     python3 -I - "$HOME" >"$GNOME/extensions.txt" <<'PY'
-import ast, os, subprocess, sys
+import ast, json, os, subprocess, sys
 def read(key):
     v = subprocess.run(["dconf", "read", f"/org/gnome/shell/{key}"], capture_output=True, text=True).stdout.strip()
     return ast.literal_eval(v) if v and not v.startswith("@") else []
@@ -94,9 +94,18 @@ disabled = set(read("disabled-extensions"))  # GNOME: disabled wins over enabled
 enabled = [u for u in read("enabled-extensions") if u not in disabled]
 dirs = [os.path.join(sys.argv[1], ".local/share/gnome-shell/extensions"),
         "/usr/local/share/gnome-shell/extensions", "/usr/share/gnome-shell/extensions"]
+shell_major = subprocess.run(["gnome-shell", "--version"], capture_output=True, text=True).stdout.split()[-1].split(".")[0]
 for uuid in enabled:
-    if any(os.path.isfile(os.path.join(d, uuid, "metadata.json")) for d in dirs):
-        print(uuid)
+    meta = next((os.path.join(d, uuid, "metadata.json") for d in dirs
+                 if os.path.isfile(os.path.join(d, uuid, "metadata.json"))), None)
+    if not meta:
+        continue
+    # Skip extensions that don't support this GNOME version (shell shows them as OUT OF DATE)
+    versions = [str(v).split(".")[0] for v in json.load(open(meta)).get("shell-version", [])]
+    if versions and shell_major not in versions:
+        print(f"skipping {uuid}: supports GNOME {versions}, running {shell_major}", file=sys.stderr)
+        continue
+    print(uuid)
 PY
     echo "✓ $(wc -l <"$GNOME/extensions.txt") enabled extensions → gnome/extensions.txt"
 
