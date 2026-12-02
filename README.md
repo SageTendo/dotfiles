@@ -16,8 +16,13 @@ Then log out and back in so GNOME picks up extensions and settings.
 Run a subset with `--only`, e.g. `./install.sh --only links,vscode`.
 Steps: `links` · `tools` · `vscode` · `gnome` · `claude`.
 
-Anything the installer would overwrite is moved to `~/.dotfiles-backup/<timestamp>/` first,
-and it's safe to re-run.
+Before changing anything, the installer saves originals to `~/.dotfiles-backup/<timestamp>/`:
+files it replaces are moved there, and all GNOME settings are snapshotted to `dconf-full.ini`
+(local only). It's safe to re-run. To undo the GNOME changes exactly:
+
+```bash
+dconf reset -f / && dconf load / < ~/.dotfiles-backup/<timestamp>/dconf-full.ini
+```
 
 **Different person using it?** Create `~/.gitconfig.local` with your own `[user]` block, and put
 machine-only shell bits (tokens, work aliases) in `~/.bashrc.local`. Neither is tracked.

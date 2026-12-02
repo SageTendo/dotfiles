@@ -5,7 +5,8 @@
 #   ./install.sh --only links    just symlink the dotfiles
 #
 # Steps: links, tools, vscode, gnome, claude
-# Any file that would be replaced is moved to ~/.dotfiles-backup/<timestamp>/ first.
+# Before changing anything, originals go to ~/.dotfiles-backup/<timestamp>/:
+#   replaced files are moved there, and GNOME settings are snapshotted to dconf-full.ini.
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -16,7 +17,7 @@ STEPS=(links tools vscode gnome claude)
 if [[ "${1:-}" == "--only" && -n "${2:-}" ]]; then
     IFS=, read -r -a STEPS <<<"$2"
 elif [[ -n "${1:-}" ]]; then
-    sed -n '2,8p' "$0"; exit 1
+    sed -n '2,9p' "$0"; exit 1
 fi
 want() { [[ " ${STEPS[*]} " == *" $1 "* ]]; }
 
@@ -106,6 +107,13 @@ install_gnome() {
     if [[ "${XDG_CURRENT_DESKTOP:-}" != *GNOME* ]] || ! have dconf; then
         echo "Not a GNOME session, skipping GNOME setup"; return
     fi
+
+    # Snapshot ALL current GNOME settings before changing any. Stays local (may contain
+    # device IDs etc.), readable only by you. Exact restore:
+    #   dconf reset -f / && dconf load / < ~/.dotfiles-backup/<timestamp>/dconf-full.ini
+    mkdir -p "$BACKUP"
+    (umask 077; dconf dump / >"$BACKUP/dconf-full.ini")
+    echo "  GNOME settings snapshot: $BACKUP/dconf-full.ini"
     info "GNOME extensions"
     local uuid shell_ver tmp
     shell_ver=$(gnome-shell --version | grep -oE '[0-9]+' | head -1)
