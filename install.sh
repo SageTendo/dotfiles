@@ -69,13 +69,11 @@ EOF
 install_tools() {
     info "Shell & editor tooling"
 
-    if [[ ! -d "$HOME/.oh-my-bash" ]]; then
-        # Clone instead of the official installer, which would overwrite ~/.bashrc.
-        git clone --depth 1 https://github.com/ohmybash/oh-my-bash.git "$HOME/.oh-my-bash"
+    if ! have starship; then
+        mkdir -p "$HOME/.local/bin"
+        curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.local/bin"
     fi
-    echo "✓ oh-my-bash"
-
-    # Starship is only needed if you re-enable it in .bashrc (prompt is oh-my-bash "duru").
+    echo "✓ starship"
 
     if have vim; then
         vim -es -u "$HOME/.vimrc" -i NONE -c 'PlugInstall --sync' -c 'qa' || true
