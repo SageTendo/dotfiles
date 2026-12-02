@@ -1,0 +1,57 @@
+# dotfiles
+
+My Fedora + GNOME setup: shell, editors, terminal, VS Code, and GNOME keyboard
+shortcuts/settings/extensions. Works for any user (no hard-coded home paths).
+
+## New machine / new user
+
+```bash
+git clone https://github.com/SageTendo/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./install.sh
+```
+
+Then log out and back in so GNOME picks up extensions and settings.
+
+Run a subset with `--only`, e.g. `./install.sh --only links,vscode`.
+Steps: `links` · `tools` · `vscode` · `gnome`.
+
+Anything the installer would overwrite is moved to `~/.dotfiles-backup/<timestamp>/` first,
+and it's safe to re-run.
+
+**Different person using it?** Create `~/.gitconfig.local` with your own `[user]` block, and put
+machine-only shell bits (tokens, work aliases) in `~/.bashrc.local`. Neither is tracked.
+
+## Saving changes from this machine
+
+Files under `stow/` are symlinked into `$HOME`, so editing `~/.bashrc`, VS Code settings or
+keybindings, etc. edits the repo directly. GNOME settings, extension lists and VS Code
+extensions aren't plain files, so capture them with:
+
+```bash
+./backup.sh
+git diff            # review
+git commit -am "Update dotfiles" && git push
+```
+
+## What's in here
+
+| Path | Goes to | Notes |
+|---|---|---|
+| `stow/bash` | `~/.bashrc`, `~/.bash_profile`, `~/.bash_aliases`, `~/.profile` | oh-my-bash + starship |
+| `stow/git` | `~/.gitconfig` | includes `~/.gitconfig.local` |
+| `stow/vim` | `~/.vimrc`, `~/.vim/autoload/plug.vim` | plugins installed by vim-plug |
+| `stow/starship` | `~/.config/starship.toml` | |
+| `stow/ghostty` | `~/.config/ghostty/` | needs Hack Nerd Font |
+| `stow/vscode` | `~/.config/Code/User/{settings,keybindings}.json` | |
+| `vscode/extensions.txt` | — | installed by `install.sh` |
+| `gnome/extensions.txt` | — | enabled GNOME Shell extensions |
+| `gnome/dconf/*.ini` | dconf | shortcuts, desktop prefs, extension settings |
+| `gnome/dconf-paths.txt` | — | **allowlist** of dconf dirs that get backed up |
+
+GNOME capture is allowlist-only on purpose: wallpaper paths, GSConnect device IDs, Bluetooth
+pairings, remote-desktop keys and shell history never leave the machine. To track another
+setting, add its dconf dir to `gnome/dconf-paths.txt` and re-run `./backup.sh`
+(find dirs with `dconf watch /` while changing the setting).
+
+Personal paths in dconf dumps are stored as `@HOME@` and expanded on install.

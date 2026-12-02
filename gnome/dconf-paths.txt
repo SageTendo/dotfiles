@@ -1,0 +1,31 @@
+# dconf directories captured by backup.sh and restored by install.sh.
+# This is an ALLOWLIST: anything not listed here never enters the repo.
+# Deliberately excluded: background (local image paths), remote-desktop (TLS key paths),
+# notifications/app-folders (app-specific noise), shell command-history, gsconnect (device IDs).
+#
+# Format: <dconf dir>  <file under gnome/dconf/>  [shallow]
+# "shallow" keeps only the keys directly in that dir, not its subdirectories.
+
+# Keyboard shortcuts
+/org/gnome/desktop/wm/keybindings/                 wm-keybindings.ini
+/org/gnome/shell/keybindings/                      shell-keybindings.ini
+/org/gnome/mutter/keybindings/                     mutter-keybindings.ini
+/org/gnome/mutter/wayland/keybindings/             mutter-wayland-keybindings.ini
+/org/gnome/settings-daemon/plugins/media-keys/     media-keys.ini
+
+# Desktop behaviour & look
+/org/gnome/desktop/interface/                      interface.ini
+/org/gnome/desktop/wm/preferences/                 wm-preferences.ini
+/org/gnome/mutter/                                 mutter.ini               shallow
+/org/gnome/desktop/input-sources/                  input-sources.ini
+/org/gnome/desktop/peripherals/                    peripherals.ini
+/org/gnome/desktop/sound/                          sound.ini
+/org/gnome/desktop/privacy/                        privacy.ini
+/org/gnome/desktop/session/                        session.ini
+/org/gnome/desktop/calendar/                       calendar.ini
+/org/gnome/desktop/datetime/                       datetime.ini
+/org/gnome/settings-daemon/plugins/power/          power.ini
+/org/gnome/settings-daemon/plugins/color/          night-light.ini
+/org/gnome/nautilus/preferences/                   nautilus.ini
+/org/gnome/TextEditor/                             text-editor.ini
+/org/gnome/Ptyxis/                                 ptyxis.ini

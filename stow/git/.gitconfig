@@ -1,0 +1,8 @@
+[user]
+	name = SageTendo
+	email = 39864316+SageTendo@users.noreply.github.com
+[core]
+	autocrlf = input
+# Per-machine / per-user overrides (identity, signing keys, credentials) — not tracked
+[include]
+	path = ~/.gitconfig.local

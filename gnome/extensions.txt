@@ -1,0 +1,8 @@
+autohide-volume@unboiled.info
+logomenu@aryan_k
+dash-to-panel@jderose9.github.com
+tweaks-system-menu@extensions.gnome-shell.fifi.org
+caffeine@patapon.info
+appindicatorsupport@rgcjonas.gmail.com
+emoji-copy@felipeftn
+gtk4-ding@smedius.gitlab.com

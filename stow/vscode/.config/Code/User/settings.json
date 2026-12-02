@@ -1,0 +1,272 @@
+{
+  "files.autoSave": "onWindowChange",
+  "python.analysis.autoFormatStrings": true,
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.completeFunctionParens": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop"
+  },
+  "haskell.manageHLS": "GHCup",
+  "[haskell]": {
+    "editor.defaultFormatter": "haskell.haskell"
+  },
+  "editor.fontSize": 10.5,
+  "editor.fontFamily": "'Hack Nerd Font', 'Hack Nerd Font', 'Hack Nerd Font'",
+  "editor.fontWeight": "regular",
+  "editor.fontLigatures": true,
+  "editor.fontVariations": true,
+  "editor.minimap.sectionHeaderFontSize": 12,
+  "editor.minimap.scale": 2,
+  "editor.minimap.size": "fit",
+  "application.experimental.rendererProfiling": false,
+  "workbench.editorAssociations": {
+    "*.pdf": "latex-workshop-pdf-hook",
+    "*.jpg": "photopea.Editor"
+  },
+  "codeium.enableConfig": {
+    "*": true,
+    "go": false,
+    "haskell": false,
+    "python": false,
+    "typescriptreact": false,
+    "typescript": false
+  },
+  "update.mode": "none",
+  "update.showReleaseNotes": false,
+  "python.languageServer": "Pylance",
+  "editor.wordWrapColumn": 120,
+  "latex.linter.enabled": false,
+  "python.defaultInterpreterPath": "/bin/python3",
+  "editor.formatOnType": false,
+  "[vue]": {
+    "editor.defaultFormatter": "octref.vetur"
+  },
+  "codestream.serverUrl": "https://codestream-api-v2-us1.service.newrelic.com",
+  "latex-workshop.formatting.latex": "latexindent",
+  "cSpell.language": "en-GB",
+  "codesnap.transparentBackground": true,
+  "codesnap.showWindowTitle": true,
+  "codesnap.shutterAction": "copy",
+  "codesnap.boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px",
+  "editor.mouseWheelZoom": true,
+  "terminal.integrated.mouseWheelZoom": true,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "lualatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-lualatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "xelatexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-xelatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk_rconly",
+      "command": "latexmk",
+      "args": ["%DOC%"],
+      "env": {}
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "bibtex",
+      "command": "bibtex",
+      "args": ["%DOCFILE%"],
+      "env": {}
+    },
+    {
+      "name": "rnw2tex",
+      "command": "Rscript",
+      "args": [
+        "-e",
+        "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
+      ],
+      "env": {}
+    },
+    {
+      "name": "jnw2tex",
+      "command": "julia",
+      "args": ["-e", "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"],
+      "env": {}
+    },
+    {
+      "name": "jnw2texminted",
+      "command": "julia",
+      "args": [
+        "-e",
+        "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
+      ],
+      "env": {}
+    },
+    {
+      "name": "pnw2tex",
+      "command": "pweave",
+      "args": ["-f", "tex", "%DOC_EXT%"],
+      "env": {}
+    },
+    {
+      "name": "pnw2texminted",
+      "command": "pweave",
+      "args": ["-f", "texminted", "%DOC_EXT%"],
+      "env": {}
+    },
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "args": ["--synctex", "--keep-logs", "--print", "%DOC%.tex"],
+      "env": {}
+    }
+  ],
+  "explorer.confirmPasteNative": false,
+  "workbench.colorCustomizations": {},
+  "explorer.confirmDelete": false,
+  "codeium.enableCodeLens": "hide_x",
+  "[c]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  "clang-format.executable": "/usr/bin/clang-format",
+  "editor.tabSize": 2,
+  "[cpp]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "makefile.configureOnOpen": true,
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  },
+  "redhat.telemetry.enabled": false,
+  "[java]": {
+    "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "java.format.enabled": false,
+  "terminal.integrated.fontSize": 10,
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "diffEditor.ignoreTrimWhitespace": false
+  },
+  "editor.defaultFormatter": "ms-python.autopep8",
+  "workbench.activityBar.location": "bottom",
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.scrollbar.horizontalScrollbarSize": 10,
+  "editor.scrollbar.verticalScrollbarSize": 12,
+  "editor.scrollbar.horizontal": "hidden",
+  "vim.enableNeovim": true,
+  "workbench.welcomePage.walkthroughs.openOnInstall": false,
+  "workbench.startupEditor": "none",
+  "workbench.settings.enableNaturalLanguageSearch": false,
+  "workbench.commandPalette.experimental.enableNaturalLanguageSearch": false,
+  "java.help.showReleaseNotes": false,
+  "extensions.autoUpdate": "on",
+
+  // Testing
+  "vscode_custom_css.imports": [
+    "file://${userHome}/.vscode/extensions/gental.smoothui-1.0.1/css.css",
+    "file://${userHome}/.vscode/extensions/gental.smoothui-1.0.1/js.js"
+  ],
+  "editor.matchBrackets": "never",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.formatOnPaste": false,
+  "git.optimisticUpdate": false,
+  "git.showActionButton": {
+    "commit": false,
+    "publish": false,
+    "sync": false
+  },
+  "git.showCommitInput": false,
+  "git.autofetch": true,
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "dart.flutterSdkPath": "~/development/flutter",
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "workbench.editor.enablePreviewFromQuickOpen": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "editor.formatOnSave": false,
+  "workbench.preferredHighContrastColorTheme": "Aura Soft Dark",
+  "discord.lowerDetailsEditing": "Workspace: [REDACTED]",
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "editor.minimap.enabled": false,
+  "editor.minimap.autohide": "mouseover",
+  "breadcrumbs.icons": false,
+  "editor.linkedEditing": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "gitlens.ai.model": "gitkraken",
+  "gitlens.ai.gitkraken.model": "gemini:gemini-2.0-flash",
+  "explorer.confirmDragAndDrop": false,
+  "window.customTitleBarVisibility": "auto",
+  "[shellscript]": {
+    "editor.defaultFormatter": "shakram02.bash-beautify"
+  },
+  "[dockercompose]": {
+    "editor.defaultFormatter": "docker.docker"
+  },
+  "remote.defaultExtensionsIfInstalledLocally": [
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    "GitHub.vscode-pull-request-github"
+  ],
+  "workbench.iconTheme": "catppuccin-mocha",
+  "jupyter.askForKernelRestart": false,
+  "claudeCode.preferredLocation": "panel",
+  "chat.disableAIFeatures": true,
+  "editor.largeFileOptimizations": false,
+  "claudeCode.hideOnboarding": true
+}

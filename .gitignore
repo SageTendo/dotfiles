@@ -1,0 +1,7 @@
+# Local overrides & secrets never belong here
+*.local
+.env
+*.env
+*.pem
+*.key
+id_*

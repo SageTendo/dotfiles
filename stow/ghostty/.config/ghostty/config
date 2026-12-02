@@ -1,0 +1,17 @@
+# Ghostty config — matched to Ptyxis
+font-family = Hack Nerd Font Mono
+font-size = 10
+theme = Frontend Fun Forrest
+
+cursor-style = bar
+cursor-style-blink = true
+bold-color = bright
+
+background-opacity = 1
+window-padding-x = 6
+window-padding-y = 6
+window-width = 118
+window-height = 63
+copy-on-select = clipboard
+confirm-close-surface = false
+mouse-hide-while-typing = true
