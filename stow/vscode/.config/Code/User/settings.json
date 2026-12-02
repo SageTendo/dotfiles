@@ -268,5 +268,18 @@
   "claudeCode.preferredLocation": "panel",
   "chat.disableAIFeatures": true,
   "editor.largeFileOptimizations": false,
-  "claudeCode.hideOnboarding": true
+  "claudeCode.hideOnboarding": true,
+
+  // Merged from work account
+  "workbench.colorTheme": "IntelliJ IDEA New UI Dark",
+  "workbench.activityBar.compact": true,
+  "workbench.editor.pinnedTabsOnSeparateRow": true,
+  "workbench.editor.pinnedTabSizing": "compact",
+  "workbench.editor.tabSizing": "fixed",
+  "workbench.editor.highlightModifiedTabs": true,
+  "scm.defaultViewMode": "tree",
+  "scm.alwaysShowRepositories": true,
+  "git.confirmSync": false,
+  "git.autofetchPeriod": 60,
+  "diffEditor.renderSideBySide": false
 }

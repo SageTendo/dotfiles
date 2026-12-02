@@ -17,7 +17,7 @@ export OSH=$HOME/.oh-my-bash
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-bash is loaded.
-OSH_THEME=""  # replaced by starship
+OSH_THEME="duru"  # set to "" and enable starship below to switch back
 
 # If you set OSH_THEME to "random", you can ignore themes you don't like.
 # OMB_THEME_RANDOM_IGNORED=("powerbash10k" "wanelo")
@@ -179,9 +179,9 @@ esac
 # pnpm end
 export PATH=$PATH:$HOME/.spicetify
 
-# Starship prompt (must stay at the end)
+# Starship prompt (must stay at the end) — disabled in favour of oh-my-bash "duru"
 export PATH="$HOME/.local/bin:$PATH"
-command -v starship >/dev/null && eval "$(starship init bash)"
+# command -v starship >/dev/null && eval "$(starship init bash)"
 
 # Machine-specific overrides (not tracked)
 [ -f ~/.bashrc.local ] && source ~/.bashrc.local

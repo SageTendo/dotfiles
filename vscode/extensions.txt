@@ -8,6 +8,7 @@ catppuccin.catppuccin-vsc-icons
 charliermarsh.ruff
 christian-kohler.npm-intellisense
 codezombiech.gitignore
+compassak.intellij-idea-new-ui
 dart-code.dart-code
 dart-code.flutter
 davidanson.vscode-markdownlint
@@ -18,6 +19,7 @@ donjayamanne.python-environment-manager
 dsznajder.es7-react-js-snippets
 dzhavat.bracket-pair-toggler
 esbenp.prettier-vscode
+fanaticpythoner.better-todo-tree
 file-icons.file-icons
 fnando.linter
 formulahendry.auto-rename-tag

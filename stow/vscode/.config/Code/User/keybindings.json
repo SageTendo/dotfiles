@@ -9,5 +9,12 @@
     "key": "ctrl+enter",
     "command": "-lineBreakInsert",
     "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    // Newline in terminal without submitting (Claude Code multi-line input)
+    "key": "shift+enter",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": { "text": "\\\r\n" },
+    "when": "terminalFocus"
   }
 ]

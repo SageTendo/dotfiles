@@ -74,11 +74,7 @@ install_tools() {
     fi
     echo "✓ oh-my-bash"
 
-    if ! have starship; then
-        mkdir -p "$HOME/.local/bin"
-        curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.local/bin"
-    fi
-    echo "✓ starship"
+    # Starship is only needed if you re-enable it in .bashrc (prompt is oh-my-bash "duru").
 
     if have vim; then
         vim -es -u "$HOME/.vimrc" -i NONE -c 'PlugInstall --sync' -c 'qa' || true
@@ -111,18 +107,33 @@ install_gnome() {
         echo "Not a GNOME session, skipping GNOME setup"; return
     fi
     info "GNOME extensions"
-    local uuid
+    local uuid shell_ver tmp
+    shell_ver=$(gnome-shell --version | grep -oE '[0-9]+' | head -1)
+    tmp=$(mktemp -d)
     while read -r uuid; do
         [[ -z "$uuid" ]] && continue
         if ! gnome-extensions info "$uuid" >/dev/null 2>&1; then
-            echo "  installing $uuid (confirm the dialog)…"
-            gdbus call --session --dest org.gnome.Shell.Extensions \
-                --object-path /org/gnome/Shell/Extensions \
-                --method org.gnome.Shell.Extensions.InstallRemoteExtension "$uuid" >/dev/null ||
-                echo "  ✗ could not install $uuid (not available for this GNOME version?)"
+            # Download the build matching this GNOME version from extensions.gnome.org
+            if curl -fsSL -o "$tmp/ext.zip" \
+                "https://extensions.gnome.org/download-extension/${uuid}.shell-extension.zip?shell_version=${shell_ver}" &&
+                gnome-extensions install --force "$tmp/ext.zip" 2>/dev/null; then
+                echo "  + $uuid"
+            else
+                echo "  ✗ $uuid — no build for GNOME $shell_ver on extensions.gnome.org"
+                continue
+            fi
         fi
-        gnome-extensions enable "$uuid" 2>/dev/null || true
+        # Enabling via dconf works even before the shell has loaded a freshly installed extension
+        python3 -I - "$uuid" <<'PY'
+import ast, subprocess, sys
+key = "/org/gnome/shell/enabled-extensions"
+cur = subprocess.run(["dconf", "read", key], capture_output=True, text=True).stdout.strip()
+lst = ast.literal_eval(cur) if cur and not cur.startswith("@") else []
+if sys.argv[1] not in lst:
+    subprocess.run(["dconf", "write", key, repr(lst + [sys.argv[1]])], check=True)
+PY
     done <"$DOTFILES/gnome/extensions.txt"
+    rm -rf "$tmp"
     echo "✓ extensions"
 
     info "GNOME settings & keyboard shortcuts"

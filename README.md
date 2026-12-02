@@ -38,7 +38,7 @@ git commit -am "Update dotfiles" && git push
 
 | Path | Goes to | Notes |
 |---|---|---|
-| `stow/bash` | `~/.bashrc`, `~/.bash_profile`, `~/.bash_aliases`, `~/.profile` | oh-my-bash + starship |
+| `stow/bash` | `~/.bashrc`, `~/.bash_profile`, `~/.bash_aliases`, `~/.profile` | oh-my-bash (`duru` theme) |
 | `stow/git` | `~/.gitconfig` | includes `~/.gitconfig.local` |
 | `stow/vim` | `~/.vimrc`, `~/.vim/autoload/plug.vim` | plugins installed by vim-plug |
 | `stow/starship` | `~/.config/starship.toml` | |
