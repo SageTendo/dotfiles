@@ -47,6 +47,17 @@ backup_gnome() {
     } >"$GNOME/dconf/shell.ini"
     echo "✓ favourite apps → gnome/dconf/shell.ini"
 
+    # Default terminal for "Open in Terminal" etc. (xdg-terminal-exec spec). Copied, not
+    # symlinked: terminals and GNOME Settings rewrite these files when you change the default.
+    mkdir -p "$GNOME/default-terminal"
+    local list
+    for list in xdg-terminals.list GNOME-xdg-terminals.list; do
+        if [[ -f "$HOME/.config/$list" ]]; then
+            cp "$HOME/.config/$list" "$GNOME/default-terminal/$list"
+            echo "✓ ~/.config/$list → gnome/default-terminal/$list"
+        fi
+    done
+
     backup_gnome_extensions
 }
 

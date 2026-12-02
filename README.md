@@ -55,6 +55,7 @@ git commit -am "Update dotfiles" && git push
 | `claude/mcp-servers.json` | `~/.claude.json` | user-scope MCP servers, added via `claude mcp add-json` |
 | `gnome/extensions.txt` | — | enabled GNOME Shell extensions |
 | `gnome/dconf/*.ini` | dconf | shortcuts, desktop prefs, extension settings |
+| `gnome/default-terminal/` | `~/.config/{,GNOME-}xdg-terminals.list` | default terminal (Ghostty); copied, not symlinked |
 | `gnome/dconf-paths.txt` | — | **allowlist** of dconf dirs that get backed up |
 
 GNOME capture is allowlist-only on purpose: wallpaper paths, GSConnect device IDs, Bluetooth

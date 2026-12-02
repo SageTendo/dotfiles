@@ -16,6 +16,7 @@
 # Desktop behaviour & look
 /org/gnome/desktop/interface/                      interface.ini
 /org/gnome/desktop/wm/preferences/                 wm-preferences.ini
+/org/gnome/desktop/applications/terminal/         default-terminal.ini
 /org/gnome/mutter/                                 mutter.ini               shallow
 /org/gnome/desktop/input-sources/                  input-sources.ini
 /org/gnome/desktop/peripherals/                    peripherals.ini

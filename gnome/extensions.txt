@@ -1,5 +1,6 @@
 caffeine@patapon.info
 logomenu@aryan_k
+search-light@icedman.github.com
 dash-to-panel@jderose9.github.com
 appindicatorsupport@rgcjonas.gmail.com
 autohide-volume@unboiled.info

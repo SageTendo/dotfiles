@@ -157,6 +157,18 @@ PY
     sed "s#@HOME@#${HOME}#g" "$DOTFILES/gnome/dconf/extensions.ini" | dconf load /org/gnome/shell/extensions/
     echo "✓ extensions.ini"
 
+    local list src dst
+    for list in xdg-terminals.list GNOME-xdg-terminals.list; do
+        src="$DOTFILES/gnome/default-terminal/$list"; dst="$HOME/.config/$list"
+        [[ -f "$src" ]] || continue
+        if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then continue; fi
+        if [[ -e "$dst" ]]; then
+            mkdir -p "$BACKUP/.config"; cp -P "$dst" "$BACKUP/.config/$list"
+        fi
+        rm -f "$dst"; cp "$src" "$dst"
+        echo "✓ default terminal: $(head -1 "$src")"
+    done
+
     echo "  ℹ Log out and back in for every extension/setting to take effect."
 }
 
