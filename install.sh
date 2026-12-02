@@ -4,7 +4,7 @@
 #   ./install.sh                 everything that applies to this machine
 #   ./install.sh --only links    just symlink the dotfiles
 #
-# Steps: links, tools, vscode, gnome
+# Steps: links, tools, vscode, gnome, claude
 # Any file that would be replaced is moved to ~/.dotfiles-backup/<timestamp>/ first.
 set -euo pipefail
 
@@ -12,7 +12,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 PACKAGES=(bash git vim starship ghostty vscode)
 
-STEPS=(links tools vscode gnome)
+STEPS=(links tools vscode gnome claude)
 if [[ "${1:-}" == "--only" && -n "${2:-}" ]]; then
     IFS=, read -r -a STEPS <<<"$2"
 elif [[ -n "${1:-}" ]]; then
@@ -143,9 +143,79 @@ install_gnome() {
     echo "  ℹ Log out and back in for every extension/setting to take effect."
 }
 
+# --------------------------------------------------------------------------- claude
+install_claude() {
+    local dir="$DOTFILES/claude"
+    info "Claude Code"
+
+    # Merge, don't overwrite: repo values win, keys Claude Code added on this machine
+    # (e.g. extraKnownMarketplaces) are kept.
+    mkdir -p "$HOME/.claude"
+    local target="$HOME/.claude/settings.json" merged
+    merged=$(sed "s#@HOME@#${HOME}#g" "$dir/settings.json" | python3 -I -c '
+import json, os, sys
+repo = json.load(sys.stdin)
+path = sys.argv[1]
+cur = json.load(open(path)) if os.path.exists(path) else {}
+def merge(a, b):
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = merge(a[k], v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v
+    return out
+m = merge(cur, repo)
+print("" if m == cur else json.dumps(m, indent=2))
+' "$target")
+    if [[ -n "$merged" ]]; then
+        if [[ -f "$target" ]]; then
+            mkdir -p "$BACKUP/.claude"
+            cp "$target" "$BACKUP/.claude/settings.json"
+            echo "  backed up ~/.claude/settings.json"
+        fi
+        printf '%s\n' "$merged" >"$target"
+    fi
+    echo "✓ settings.json"
+
+    if ! have claude; then
+        echo "  Claude Code CLI not installed — skipping plugins & MCP servers"
+        echo "  (install: https://docs.claude.com/en/docs/claude-code), then: ./install.sh --only claude"
+        return
+    fi
+
+    local mname msrc
+    while IFS=$'\t' read -r mname msrc; do
+        [[ -z "$mname" ]] && continue
+        if claude plugin marketplace list 2>/dev/null | grep -F "$mname" >/dev/null; then
+            claude plugin marketplace update "$mname" >/dev/null 2>&1 || true
+        else
+            claude plugin marketplace add "$msrc" >/dev/null && echo "  + marketplace $mname" || echo "  ✗ marketplace $mname"
+        fi
+    done <"$dir/marketplaces.txt"
+
+    local plugin
+    while read -r plugin; do
+        [[ -z "$plugin" ]] && continue
+        if claude plugin list 2>/dev/null | grep -F "${plugin%@*}" >/dev/null; then continue; fi
+        claude plugin install "$plugin" >/dev/null && echo "  + $plugin" || echo "  ✗ $plugin"
+    done <"$dir/plugins.txt"
+    echo "✓ plugins"
+
+    local name json
+    while IFS=$'\t' read -r name json; do
+        [[ -z "$name" ]] && continue
+        if claude mcp get "$name" >/dev/null 2>&1; then continue; fi
+        claude mcp add-json -s user "$name" "$json" >/dev/null && echo "  + MCP $name" || echo "  ✗ MCP $name"
+        if [[ "$json" == *@SET_ME@* ]]; then
+            echo "    ⚠ $name has @SET_ME@ placeholders — fill them in ~/.claude.json"
+        fi
+    done < <(sed "s#@HOME@#${HOME}#g" "$dir/mcp-servers.json" |
+        python3 -I -c 'import json,sys; [print(f"{k}\t{json.dumps(v)}") for k,v in json.load(sys.stdin).items()]')
+    echo "✓ MCP servers"
+}
+
 want links && link_dotfiles
 want tools && install_tools
 want vscode && install_vscode
 want gnome && install_gnome
+want claude && install_claude
 
 info "Done 🎉  Open a new terminal to load the shell config."

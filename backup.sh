@@ -7,6 +7,7 @@
 #   - GNOME settings & keyboard shortcuts (dconf allowlist in gnome/dconf-paths.txt)
 #   - GNOME extension list + settings of enabled extensions
 #   - VS Code extension list
+#   - Claude Code settings, plugin list, user MCP servers
 #
 # Afterwards: review `git diff`, then commit & push.
 set -euo pipefail
@@ -105,8 +106,70 @@ backup_vscode() {
     fi
 }
 
+# --------------------------------------------------------------------------- Claude Code
+# Copied (not symlinked): Claude Code rewrites settings.json itself and may replace a symlink.
+# Never touched: .credentials.json, ~/.claude.json (account), history, projects/ (transcripts, memory).
+backup_claude() {
+    local dir="$DOTFILES/claude"
+    if [[ ! -d "$HOME/.claude" ]]; then echo "⚠ ~/.claude not found, skipping Claude Code"; return; fi
+    mkdir -p "$dir"
+
+    if [[ -f "$HOME/.claude/settings.json" ]]; then
+        scrub_home <"$HOME/.claude/settings.json" >"$dir/settings.json"
+        echo "✓ ~/.claude/settings.json → claude/settings.json"
+    fi
+
+    python3 -I - "$HOME" "$dir" <<'PY'
+import json, os, re, sys
+home, out = sys.argv[1], sys.argv[2]
+secretish = re.compile(r"key|token|secret|pass|auth|cookie|credential", re.I)
+
+def scrub(v):
+    return json.loads(json.dumps(v).replace(home, "@HOME@"))
+
+# Plugins: just the IDs; install.sh reinstalls them from their marketplaces.
+plugins = {}
+p = os.path.join(home, ".claude/plugins/installed_plugins.json")
+if os.path.exists(p):
+    plugins = json.load(open(p)).get("plugins", {})
+with open(os.path.join(out, "plugins.txt"), "w") as f:
+    f.writelines(f"{pid}\n" for pid in sorted(plugins))
+print(f"✓ {len(plugins)} plugins → claude/plugins.txt")
+
+# Marketplaces the plugins come from (GitHub repos / git URLs; local paths aren't portable).
+known = {}
+p = os.path.join(home, ".claude/plugins/known_marketplaces.json")
+if os.path.exists(p):
+    known = json.load(open(p))
+with open(os.path.join(out, "marketplaces.txt"), "w") as f:
+    for name, m in sorted(known.items()):
+        src = m.get("source", {})
+        ref = src.get("repo") or src.get("url")
+        if ref:
+            f.write(f"{name}\t{ref}\n")
+print(f"✓ plugin marketplaces → claude/marketplaces.txt")
+
+# User-scope MCP servers from ~/.claude.json (the rest of that file is account data).
+servers = {}
+p = os.path.join(home, ".claude.json")
+if os.path.exists(p):
+    servers = json.load(open(p)).get("mcpServers", {})
+for name, cfg in servers.items():
+    for field in ("env", "headers"):
+        for k in list(cfg.get(field, {})):
+            if secretish.search(k):
+                cfg[field][k] = "@SET_ME@"
+                print(f"  ⚠ {name}.{field}.{k} looks secret — stored as @SET_ME@")
+with open(os.path.join(out, "mcp-servers.json"), "w") as f:
+    json.dump(scrub(servers), f, indent=2)
+    f.write("\n")
+print(f"✓ {len(servers)} user MCP servers → claude/mcp-servers.json")
+PY
+}
+
 backup_gnome
 backup_vscode
+backup_claude
 
 echo
 echo "Done. Review with: git -C \"$DOTFILES\" diff --stat"

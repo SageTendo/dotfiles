@@ -1,0 +1,14 @@
+{
+  "rea": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "rea-agents@6.7.0",
+      "mcp"
+    ],
+    "env": {
+      "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+      "JAVA_HOME": "@HOME@/.sdkman/candidates/java/21.0.5-tem"
+    }
+  }
+}
