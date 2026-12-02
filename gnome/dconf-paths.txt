@@ -29,4 +29,3 @@
 /org/gnome/settings-daemon/plugins/color/          night-light.ini
 /org/gnome/nautilus/preferences/                   nautilus.ini
 /org/gnome/TextEditor/                             text-editor.ini
-/org/gnome/Ptyxis/                                 ptyxis.ini

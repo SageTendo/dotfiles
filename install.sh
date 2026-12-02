@@ -81,7 +81,7 @@ install_tools() {
     fi
 
     if ! fc-list : family 2>/dev/null | grep -i 'Hack Nerd Font' >/dev/null; then
-        echo "  ℹ Ghostty/Ptyxis use 'Hack Nerd Font Mono' and GNOME uses 'JetBrains Mono' — install them:"
+        echo "  ℹ Ghostty uses 'Hack Nerd Font Mono' and GNOME uses 'JetBrains Mono' — install them:"
         echo "    https://www.nerdfonts.com/font-downloads  (Hack)   ·   dnf install jetbrains-mono-fonts"
     fi
 }
