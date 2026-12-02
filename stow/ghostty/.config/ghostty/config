@@ -2,6 +2,9 @@
 font-family = Hack Nerd Font Mono
 font-size = 10
 theme = Birds Of Paradise (Ptyxis)
+# Header/tab bar uses the terminal's background & foreground instead of GNOME's default.
+# For a custom header colour, also set window-titlebar-background / window-titlebar-foreground.
+window-theme = ghostty
 
 cursor-style = bar
 cursor-style-blink = true
